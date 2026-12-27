@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العمل التطوعي في مدرستنا | الثانوية الخمسون بمكة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#0e1f38;
+    --navy-2:#173458;
+    --cream:#fbf7ef;
+    --sand:#f3ead8;
+    --gold:#c9a15a;
+    --gold-deep:#a37c34;
+    --teal:#2b8c84;
+    --teal-soft:#e6f4f2;
+    --ink:#1a2433;
+    --muted:#5d6878;
+    --line:#ebe1cb;
+    --radius:22px;
+    --shadow:0 18px 50px rgba(14,31,56,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.85;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font-family:inherit}
+  img,video{max-width:100%;display:block}
+  .container{width:min(1160px,92%);margin-inline:auto}
+  h1,h2,h3,h4{font-family:'Tajawal',sans-serif;font-weight:800;line-height:1.35}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;top:0;inset-inline:0;z-index:60;transition:.3s}
+  header.solid{background:rgba(14,31,56,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.22)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:14px}
+  .brand{color:#fff;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .brand i{width:12px;height:12px;background:var(--gold);transform:rotate(45deg);display:inline-block;border-radius:2px}
+  nav ul{list-style:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{color:#dfe6f0;font-size:.92rem;padding:6px 13px;border-radius:999px;transition:.2s;white-space:nowrap}
+  nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+  nav a.cta-link{background:var(--gold);color:#241a07;font-weight:700}
+  nav a.cta-link:hover{background:#d8b270}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;
+    background:
+      radial-gradient(900px 500px at 85% 10%,rgba(201,161,90,.28),transparent 60%),
+      radial-gradient(700px 500px at 5% 95%,rgba(43,140,132,.35),transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    overflow:hidden;padding:125px 0 84px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.09;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 4l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z' fill='none' stroke='%23ffffff' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size:80px 80px;
+  }
+  .hero .container{position:relative;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,161,90,.6);color:var(--gold);padding:6px 18px;border-radius:999px;font-size:.9rem;margin-bottom:20px;background:rgba(201,161,90,.09)}
+  .hero h1{font-size:clamp(2.3rem,6.4vw,4.5rem);margin-bottom:16px}
+  .hero h1 span{background:linear-gradient(90deg,#f1d79a,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{max-width:660px;margin:0 auto 30px;font-size:1.12rem;color:#d3dcea;font-weight:300}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;border-radius:999px;font-weight:700;font-size:.96rem;cursor:pointer;border:2px solid transparent;transition:.25s;white-space:nowrap}
+  .btn-gold{background:var(--gold);color:#241a07}
+  .btn-gold:hover{background:#dbb574;transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,161,90,.38)}
+  .btn-ghost{border-color:rgba(255,255,255,.38);color:#fff;background:rgba(255,255,255,.04)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-2);transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,31,56,.26)}
+  .btn-outline{border-color:var(--line);background:#fff;color:var(--navy)}
+  .btn-outline:hover{border-color:var(--gold);background:#fffdf8}
+  .btn-sm{padding:8px 16px;font-size:.86rem}
+
+  .countdown{margin:46px auto 0;display:inline-block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:18px 26px;backdrop-filter:blur(6px)}
+  .countdown h4{font-weight:600;font-size:.92rem;color:#cdd7e6;margin-bottom:8px;font-family:'IBM Plex Sans Arabic',sans-serif}
+  .cd-row{display:flex;gap:14px;justify-content:center;direction:rtl}
+  .cd{min-width:66px}
+  .cd b{display:block;font-family:'Tajawal';font-size:2rem;color:var(--gold);line-height:1.1}
+  .cd span{font-size:.78rem;color:#b9c5d8}
+  .cd-today{font-family:'Tajawal';font-size:1.5rem;color:var(--gold)}
+
+  /* Hero KPI strip */
+  .hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:42px;max-width:920px;margin-inline:auto}
+  .hkpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 14px;backdrop-filter:blur(6px)}
+  .hkpi b{display:block;font-family:'Tajawal';font-size:2rem;color:var(--gold);line-height:1.15}
+  .hkpi span{font-size:.85rem;color:#dfe7f2}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0}
+  .eyebrow{color:var(--gold-deep);font-weight:700;letter-spacing:.3px;font-size:.92rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:32px;height:2px;background:var(--gold)}
+  .center{text-align:center}
+  .center .eyebrow{justify-content:center}
+  .section-head{margin-bottom:48px}
+  .section-head h2{font-size:clamp(1.75rem,3.8vw,2.55rem);color:var(--navy)}
+  .section-head p{color:var(--muted);max-width:640px;margin-top:10px}
+  .center.section-head p{margin-inline:auto}
+
+  /* ---------- Features (videos) ---------- */
+  .feature{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;margin-bottom:84px}
+  .feature:last-child{margin-bottom:0}
+  .feature.rev .media{order:-1}
+  .feature h3{font-size:clamp(1.55rem,3vw,2.15rem);color:var(--navy);margin-bottom:14px}
+  .feature p{color:var(--muted);font-size:1.03rem;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{background:#fff;border:1px solid var(--line);color:var(--navy);padding:6px 16px;border-radius:999px;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:8px}
+  .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .media{display:flex;justify-content:center;position:relative}
+  .media::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(201,161,90,.28),transparent 70%);z-index:0;top:50%;transform:translateY(-50%)}
+  .phone{
+    position:relative;z-index:1;width:min(300px,78vw);aspect-ratio:9/16;border-radius:34px;background:#000;
+    border:9px solid var(--navy);box-shadow:var(--shadow),0 0 0 2px var(--gold);overflow:hidden;
+  }
+  .phone video{width:100%;height:100%;object-fit:cover;background:#000}
+
+  /* ---------- Harvest 2026 Dashboard ---------- */
+  .harvest-wrap{background:var(--sand);border-block:1px solid var(--line)}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .kpi-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(14,31,56,.05)}
+  .kpi-card .label{font-size:.86rem;color:var(--muted);font-weight:600}
+  .kpi-card .val{font-family:'Tajawal';font-size:2.1rem;color:var(--navy);line-height:1.2;margin-top:4px}
+  .kpi-card .sub{font-size:.82rem;color:var(--teal);font-weight:600;margin-top:2px}
+  .prog-track{height:8px;background:#eef2f1;border-radius:99px;overflow:hidden;margin-top:10px}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--navy));border-radius:99px;transition:width .4s}
+
+  .charts-grid{display:grid;grid-template-columns:5fr 7fr;gap:18px;margin-bottom:26px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 26px rgba(14,31,56,.05)}
+  .panel h3{font-size:1.12rem;color:var(--navy);margin-bottom:4px}
+  .panel .hint{font-size:.84rem;color:var(--muted);margin-bottom:14px}
+  .chart-box{position:relative;height:250px;width:100%}
+
+  .toolbar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:20px;display:flex;flex-direction:column;gap:12px}
+  .toolbar-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .search-input{flex:1;min-width:220px;max-width:380px;padding:10px 14px;border-radius:12px;border:1px solid #dfd5bd;background:var(--cream);font-size:.92rem;outline:none}
+  .search-input:focus{border-color:var(--navy);background:#fff}
+  .toolbar-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .select-ctrl{padding:9px 12px;border-radius:12px;border:1px solid #dfd5bd;background:var(--cream);font-size:.88rem;font-weight:600;color:var(--navy);cursor:pointer}
+  .view-toggle{display:inline-flex;background:var(--sand);padding:3px;border-radius:12px;border:1px solid var(--line)}
+  .view-toggle button{border:none;background:transparent;padding:6px 13px;border-radius:9px;font-size:.84rem;font-weight:700;color:var(--muted);cursor:pointer}
+  .view-toggle button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(14,31,56,.1)}
+  .filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fchip{border:1px solid var(--line);background:var(--cream);color:var(--navy);padding:6px 15px;border-radius:999px;font-size:.84rem;font-weight:700;cursor:pointer;transition:.2s}
+  .fchip:hover{border-color:var(--gold)}
+  .fchip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .count-tag{margin-inline-start:auto;font-size:.84rem;color:var(--muted);font-weight:600}
+
+  .init-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .init-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:.2s;cursor:pointer;box-shadow:0 6px 20px rgba(14,31,56,.04)}
+  .init-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px rgba(14,31,56,.10)}
+  .init-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .field-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700}
+  .f-edu{background:#e6f0f8;color:#17476e}
+  .f-cul{background:#f8eed8;color:#8c6821}
+  .f-hth{background:#fce9ec;color:#9d2f45}
+  .f-env{background:#e5f3ea;color:#276b41}
+  .init-card h4{font-size:1.03rem;color:var(--navy);line-height:1.5;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700}
+  .meta-line{font-size:.84rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+  .status-pill{display:inline-flex;align-items:center;padding:3px 11px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--teal-soft);color:#1a6761}
+
+  .table-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(14,31,56,.05)}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:right}
+  thead{background:var(--navy);color:#fff}
+  th,td{padding:13px 14px;border-bottom:1px solid #f0e8d7}
+  tbody tr{cursor:pointer;transition:.15s}
+  tbody tr:hover{background:#faf5ea}
+  .hidden{display:none!important}
+
+  /* ---------- National Spotlights ---------- */
+  .national-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+  .nat-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(14,31,56,.05)}
+  .nat-card.featured{border-color:rgba(43,140,132,.45);background:linear-gradient(155deg,#fff 60%,#eef7f6 100%)}
+  .nat-card.placeholder{border:2px dashed var(--gold);background:rgba(255,255,255,.7);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .nat-card h4{font-size:1.2rem;color:var(--navy);margin:6px 0}
+  .nat-card p{font-size:.92rem;color:var(--muted)}
+
+  /* ---------- Volunteer day ---------- */
+  .vday-wrap{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .vday-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 90% 0,rgba(201,161,90,.22),transparent 60%)}
+  .vday-wrap .container{position:relative}
+  .vday-wrap h2{color:#fff}
+  .vday-wrap .section-head p{color:#cdd7e6}
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:760px;margin:0 auto}
+  .day{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:34px 26px;text-align:center;transition:.3s}
+  .day:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+  .day .num{font-family:'Tajawal';font-size:3.6rem;color:var(--gold);line-height:1}
+  .day .mon{font-size:1.1rem;color:#fff;margin-bottom:10px}
+  .day p{color:#cdd7e6;font-size:.98rem}
+
+  /* ---------- Gallery ---------- */
+  .gal-group{margin-bottom:50px}
+  .gal-group:last-child{margin-bottom:0}
+  .gal-group h3{font-size:1.4rem;color:var(--navy);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+  .gal-group h3::after{content:"";flex:1;height:1px;background:#e3d8bf}
+  .gal{columns:2 320px;column-gap:22px}
+  .gal figure{break-inside:avoid;margin-bottom:22px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 26px rgba(14,31,56,.1);cursor:zoom-in;transition:.3s;position:relative;border:1px solid #efe6d2}
+  .gal figure:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(14,31,56,.16)}
+  .gal img{width:100%;height:auto;display:block}
+  .gal figcaption{padding:12px 16px;font-weight:600;color:var(--navy);font-size:.93rem;border-top:1px solid #f0e8d6;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .gal figcaption small{color:var(--gold-deep);font-weight:500}
+  .gal figure.missing{display:none}
+  .upload-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:20px}
+  .cert-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}
+  .cert-mini{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(14,31,56,.06)}
+  .cert-mini img{width:100%;height:150px;object-fit:cover;cursor:zoom-in}
+  .cert-mini .cap{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;font-weight:600}
+  .del-btn{border:none;background:#fce9ec;color:#9d2f45;padding:4px 9px;border-radius:8px;cursor:pointer;font-size:.76rem;font-weight:700}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:rgba(6,14,28,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:30px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-height:88vh;max-width:92vw;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+  .lb button{position:absolute;top:18px;left:22px;background:none;border:none;color:#fff;font-size:2.4rem;cursor:pointer}
+
+  /* ---------- Modals ---------- */
+  .modal-bg{position:fixed;inset:0;background:rgba(14,31,56,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:90;padding:18px}
+  .modal-bg.open{display:flex}
+  .modal-box{background:#fff;width:min(520px,100%);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(14,31,56,.3);border:1px solid var(--line)}
+  .modal-head{background:var(--navy);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .modal-head h3{font-size:1.15rem}
+  .modal-close{background:rgba(255,255,255,.12);border:none;color:#fff;width:32px;height:32px;border-radius:9px;font-size:1.2rem;cursor:pointer}
+  .modal-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+  .field-group label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:5px}
+  .field-group input,.field-group select{width:100%;padding:10px 12px;border-radius:11px;border:1px solid #dfd5bd;background:var(--cream);font-size:.9rem}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .detail-box{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .detail-box small{display:block;color:var(--muted);font-size:.76rem;font-weight:600}
+  .detail-box b{color:var(--navy);font-size:.94rem;font-variant-numeric:tabular-nums}
+  .modal-foot{padding:14px 20px;background:var(--cream);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+  /* Toast */
+  .toast{position:fixed;bottom:22px;left:22px;background:var(--navy);color:#fff;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:110;display:none}
+  .toast.open{display:block}
+
+  /* ---------- Register ---------- */
+  .register{background:var(--sand)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:22px;counter-reset:s;position:relative}
+  .step{background:#fff;border-radius:var(--radius);padding:38px 20px 24px;text-align:center;box-shadow:0 10px 30px rgba(14,31,56,.08);position:relative;transition:.3s}
+  .step:hover{transform:translateY(-6px)}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-22px;right:50%;transform:translateX(50%);width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:'Tajawal';font-size:1.3rem;display:flex;align-items:center;justify-content:center;border:4px solid var(--sand)}
+  .step h4{color:var(--navy);margin-bottom:6px;font-size:1.08rem}
+  .step p{color:var(--muted);font-size:.92rem;line-height:1.7}
+  .reg-cta{text-align:center;margin-top:46px}
+  .reg-cta small{display:block;margin-top:12px;color:var(--muted)}
+
+  footer{background:var(--navy);color:#b9c5d8;text-align:center;padding:34px 0;font-size:.95rem}
+  footer b{color:var(--gold)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:960px){
+    .charts-grid{grid-template-columns:1fr}
+    .init-grid{grid-template-columns:repeat(2,1fr)}
+    .kpi-grid,.hero-kpis{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:820px){
+    .feature{grid-template-columns:1fr;gap:34px;margin-bottom:66px;text-align:center}
+    .feature.rev .media{order:0}
+    .chips{justify-content:center}
+    .eyebrow{justify-content:center}
+    section{padding:68px 0}
+    .brand span{display:none}
+    .national-grid,.init-grid,.two-col,.detail-grid{grid-template-columns:1fr}
+  }
+  @media print{
+    header,.no-print,.lb,.modal-bg,.toast{display:none!important}
+    .hero{min-height:auto;padding:30px 0}
+    section{padding:30px 0}
+    .reveal{opacity:1!important;transform:none!important}
+  }
+  @media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="container nav">
+    <a href="#top" class="brand"><i></i><span>التطوع في مدرستنا</span></a>
+    <nav>
+      <ul>
+        <li><a href="#initiatives">الفيديوهات</a></li>
+        <li><a href="#harvest">حصاد 2026</a></li>
+        <li><a href="#volunteer-day">يوم التطوع</a></li>
+        <li><a href="#achievements">الشهادات والتقرير</a></li>
+        <li><a href="#register" class="cta-link">سجّل الآن</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div class="container">
+      <div class="badge">✦ الثانوية الخمسون بمكة</div>
+      <h1>عطاؤنا <span>أثرٌ يبقى</span></h1>
+      <p class="lead">نشارك في المبادرات التطوعية لخدمة ضيوف الرحمن والمجتمع، ونفخر بكل لحظة عطاء قدّمناها في موسمي الحج ورمضان وفي حصاد عام 2026 م.</p>
+      <div class="hero-btns">
+        <a href="#register" class="btn btn-gold">سجّل كمتطوع</a>
+        <a href="#harvest" class="btn btn-ghost">استعرض حصاد 2026</a>
+        <a href="#initiatives" class="btn btn-ghost">شاهد المبادرات</a>
+      </div>
+
+      <div class="countdown">
+        <h4 id="cd-title">يوم التطوع السعودي والعالمي بعد</h4>
+        <div class="cd-row" id="cd-row">
+          <div class="cd"><b id="cd-d">0</b><span>يوم</span></div>
+          <div class="cd"><b id="cd-h">0</b><span>ساعة</span></div>
+          <div class="cd"><b id="cd-m">0</b><span>دقيقة</span></div>
+          <div class="cd"><b id="cd-s">0</b><span>ثانية</span></div>
+        </div>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="hkpi"><b id="heroTotal">11</b><span>فرصة تطوعية (2026)</span></div>
+        <div class="hkpi"><b id="heroRate">100%</b><span>نسبة الإنجاز</span></div>
+        <div class="hkpi"><b>552</b><span>طالب ومعلم مستفيد</span></div>
+        <div class="hkpi"><b>2</b><span>فيديو لمشاركات ميدانية</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Initiatives (Videos) ===== -->
+  <section id="initiatives">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">المبادرات الميدانية</div>
+        <h2>مبادرات المدرسة</h2>
+        <p>مشاركات ميدانية في موسمي الحج ورمضان لخدمة ضيوف الرحمن والصائمين.</p>
+      </div>
+
+      <!-- Hajj -->
+      <article class="feature reveal">
+        <div>
+          <div class="eyebrow">موسم الحج</div>
+          <h3>مبادرة ساند – الدفاع المدني</h3>
+          <p>شاركت المدرسة في مبادرة «ساند» التابعة للدفاع المدني لخدمة ضيوف الرحمن في موسم الحج، في تجربة ميدانية عزّزت قيم العطاء والمسؤولية.</p>
+          <div class="chips"><span class="chip">خدمة ضيوف الرحمن</span><span class="chip">الدفاع المدني</span><span class="chip">الحج</span></div>
+        </div>
+        <div class="media">
+          <div class="phone">
+            <video controls playsinline preload="metadata">
+              <source src="itms/alhajj.mp4" type="video/mp4">
+              <source src="itms/alhajj.mov" type="video/quicktime">
+              <source src="itms/alhajj.webm" type="video/webm">
+            </video>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ramadan -->
+      <article class="feature rev reveal">
+        <div>
+          <div class="eyebrow">شهر رمضان المبارك</div>
+          <h3>ساند وإفطار صائم في رمضان</h3>
+          <p>وفي شهر رمضان المبارك شاركنا في مبادرة «ساند» لخدمة ضيوف الرحمن، وفي مبادرة «إفطار صائم» لتجهيز وجبات الإفطار وتقديمها للصائمين.</p>
+          <div class="chips"><span class="chip">ساند</span><span class="chip">إفطار صائم</span><span class="chip">رمضان</span></div>
+        </div>
+        <div class="media">
+          <div class="phone">
+            <video controls playsinline preload="metadata">
+              <source src="itms/ramadan.mp4" type="video/mp4">
+              <source src="itms/ramadan.mov" type="video/quicktime">
+              <source src="itms/ramadan.webm" type="video/webm">
+            </video>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Harvest 2026 (Interactive Dashboard) ===== -->
+  <section id="harvest" class="harvest-wrap">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">حصاد العمل التطوعي 2026</div>
+        <h2>إنجازات الفصل الدراسي الأول 1448 هـ</h2>
+        <p>جميع الفرص التطوعية المنجزة للثانوية الخمسون بمكة مع التوزيع النوعي والزمني، إمكانية البحث والتصفية، وإضافة مبادرات جديدة.</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid reveal">
+        <div class="kpi-card">
+          <div class="label">إجمالي الفرص التطوعية</div>
+          <div class="val" id="kpiTotal">11</div>
+          <div class="sub">مبادرة موثقة</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">نسبة الإنجاز</div>
+          <div class="val" id="kpiRate">100%</div>
+          <div class="prog-track"><div class="prog-fill" id="kpiBar" style="width:100%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">إجمالي المستفيدين</div>
+          <div class="val">552</div>
+          <div class="sub">طالب ومعلم</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">المجالات التطوعية</div>
+          <div class="val" id="kpiFields">4</div>
+          <div class="sub">تعليمي · ثقافي · صحي · بيئي</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid reveal">
+        <div class="panel">
+          <h3>التوزيع النوعي للمبادرات</h3>
+          <div class="hint">حسب المجال التطوعي المعتمد في المنصة</div>
+          <div class="chart-box"><canvas id="fieldsChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h3>النشاط الشهري خلال عام 2026</h3>
+          <div class="hint">عدد المبادرات حسب شهر بداية التنفيذ</div>
+          <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar no-print reveal">
+        <div class="toolbar-top">
+          <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم المبادرة أو رقم الفرصة..." />
+          <div class="toolbar-actions">
+            <select id="sortSelect" class="select-ctrl">
+              <option value="official">الترتيب الرسمي</option>
+              <option value="newest">الأحدث تاريخاً</option>
+              <option value="oldest">الأقدم تاريخاً</option>
+            </select>
+            <div class="view-toggle">
+              <button type="button" id="viewGridBtn" class="active">بطاقات</button>
+              <button type="button" id="viewTableBtn">جدول</button>
+            </div>
+            <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">تصدير CSV</button>
+            <button type="button" id="printBtn" class="btn btn-outline btn-sm">طباعة</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="fchip active" data-filter="الكل">الكل</button>
+          <button type="button" class="fchip" data-filter="تعليمي">تعليمي</button>
+          <button type="button" class="fchip" data-filter="ثقافي">ثقافي ووطني</button>
+          <button type="button" class="fchip" data-filter="صحي">صحي</button>
+          <button type="button" class="fchip" data-filter="بيئي">بيئي</button>
+          <span class="count-tag" id="resultsCount">عرض 11 من 11</span>
+        </div>
+      </div>
+
+      <!-- Cards View -->
+      <div id="initGrid" class="init-grid reveal"></div>
+
+      <!-- Table View -->
+      <div id="initTableWrap" class="table-wrap hidden reveal">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>م</th>
+                <th>اسم البرنامج التطوعي</th>
+                <th>رقم الفرصة</th>
+                <th>المجال</th>
+                <th>تاريخ التنفيذ</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="initTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- National Initiatives Highlight -->
+      <div class="national-grid reveal">
+        <div class="nat-card featured">
+          <span class="status-pill">مبادرة وطنية موثقة</span>
+          <h4>المشاركة في تجهيزات اليوم الوطني</h4>
+          <p>رقم الفرصة: <b style="font-variant-numeric:tabular-nums">26090198445</b> · التاريخ: <b style="font-variant-numeric:tabular-nums">2026/09/14 - 2026/09/17</b> · المجال: ثقافي ووطني</p>
+        </div>
+        <div class="nat-card placeholder">
+          <div>
+            <span class="field-pill f-cul">المبادرات الوطنية</span>
+            <h4>مبادرات يوم التأسيس</h4>
+            <p>سيتم توثيق تفاصيل مبادرات يوم التأسيس وأرقام الفرص الخاصة بها فور إضافتها إلى التقرير.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Volunteer Day ===== -->
+  <section id="volunteer-day" class="vday-wrap">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">مناسبة سنوية</div>
+        <h2>يوم التطوع السعودي والعالمي</h2>
+        <p>يتوافق يوم التطوع السعودي مع اليوم العالمي للتطوع في الخامس من ديسمبر، وهو مناسبة لتكريم المتطوعين وتشجيع المجتمع على المشاركة في العمل التطوعي.</p>
+      </div>
+      <div class="days reveal">
+        <div class="day"><div class="num">5</div><div class="mon">ديسمبر</div><p>اليوم العالمي للتطوع<br>أقرّته الأمم المتحدة عام 1985</p></div>
+        <div class="day"><div class="num">5</div><div class="mon">ديسمبر</div><p>يوم التطوع السعودي<br>تحتفي به المملكة منذ عام 2020</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Achievements & Report Images (itms/ folder) ===== -->
+  <section id="achievements">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">الإنجازات والشهادات</div>
+        <h2>إنجازات المدرسة في المبادرات التطوعية</h2>
+        <p>توثيق تقرير الحصاد وشهادات التقدير الحاصلة عليها المدرسة ومنسقة العمل التطوعي. اضغط على أي صورة لتكبيرها.</p>
+      </div>
+
+      <div class="gal-group reveal">
+        <h3>التقرير والشهادات المعتمدة (مجلد itms)</h3>
+        <div class="gal">
+          <figure><img data-base="itms/report2026" alt="تقرير حصاد العمل التطوعي 2026" loading="lazy"><figcaption>تقرير حصاد العمل التطوعي 2026</figcaption></figure>
+          <figure><img data-base="itms/5" alt="شهادة شكر وتقدير" loading="lazy"><figcaption>شهادة شكر وتقدير</figcaption></figure>
+          <figure><img data-base="itms/cert-school-1" alt="شهادة تقدير للمدرسة" loading="lazy"><figcaption>شهادة تقدير للمدرسة</figcaption></figure>
+          <figure><img data-base="itms/cert-school-2" alt="شهادة تقدير للمدرسة" loading="lazy"><figcaption>شهادة تقدير للمدرسة</figcaption></figure>
+          <figure><img data-base="itms/cert-school-3" alt="شهادة تقدير للمدرسة" loading="lazy"><figcaption>شهادة تقدير للمدرسة</figcaption></figure>
+          <figure><img data-base="itms/cert-coord-1" alt="شهادة منسقة العمل التطوعي" loading="lazy"><figcaption>شهادة منسقة العمل التطوعي</figcaption></figure>
+          <figure><img data-base="itms/cert-coord-2" alt="شهادة منسقة العمل التطوعي" loading="lazy"><figcaption>شهادة منسقة العمل التطوعي</figcaption></figure>
+          <figure><img data-base="itms/cert-coord-3" alt="شهادة منسقة العمل التطوعي" loading="lazy"><figcaption>شهادة منسقة العمل التطوعي</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Register ===== -->
+  <section id="register" class="register">
+    <div class="container">
+      <div class="section-head center reveal">
+        <div class="eyebrow">انضم إلينا</div>
+        <h2>كيف تسجّل في منصة العمل التطوعي؟</h2>
+        <p>المنصة الوطنية للعمل التطوعي، التسجيل فيها مجاني وتستغرق الخطوات دقائق معدودة.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><h4>جهّز حسابك</h4><p>تأكد من تفعيل حساب «نفاذ» ووجود بريد إلكتروني فعّال.</p></div>
+        <div class="step"><h4>ادخل المنصة</h4><p>افتح رابط المنصة الوطنية للعمل التطوعي من الزر أدناه.</p></div>
+        <div class="step"><h4>سجّل كمتطوع</h4><p>اضغط «سجّل الآن» ثم اختر «تسجيل كمتطوع».</p></div>
+        <div class="step"><h4>وافق على الميثاق</h4><p>وافق على «ميثاق أخلاقيات المتطوع» لإكمال التسجيل.</p></div>
+        <div class="step"><h4>ابدأ التطوع</h4><p>تصفّح الفرص التطوعية وانضم لما يناسبك، وتُوثَّق ساعاتك في حسابك.</p></div>
+      </div>
+      <div class="reg-cta reveal">
+        <a class="btn btn-navy" href="https://nvg.gov.sa" target="_blank" rel="noopener">الدخول إلى المنصة الوطنية للعمل التطوعي ↗</a>
+        <small>الرابط الرسمي: nvg.gov.sa — تتبع وزارة الموارد البشرية والتنمية الاجتماعية</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container"><p>© <span id="y"></span> — موقع المبادرات التطوعية · الثانوية الخمسون بمكة · تصميم: <b>راما خبيب عبد الله</b></p></div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lb" id="lb"><button type="button" aria-label="إغلاق">×</button><img alt=""></div>
+
+<!-- Detail Modal -->
+<div class="modal-bg" id="detailModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="detailTitle">تفاصيل المبادرة</h3>
+      <button type="button" class="modal-close" id="closeDetailBtn">×</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-outline btn-sm" id="copyIdBtn">نسخ رقم الفرصة</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-navy btn-sm" id="closeDetailBtn2">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Header on scroll
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('solid', scrollY > 40);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Images: يحافظ على نفس آلية الاستدعاء التلقائي من مجلد itms
+  const EXT = ['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+  document.querySelectorAll('img[data-base]').forEach(img => {
+    let i = 0;
+    const base = img.dataset.base;
+    img.onerror = () => {
+      i++;
+      if (i < EXT.length) { img.src = base + '.' + EXT[i]; }
+      else { img.closest('figure').classList.add('missing'); }
+    };
+    img.src = base + '.' + EXT[0];
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  function openLb(src) { lbImg.src = src; lb.classList.add('open'); }
+  document.querySelectorAll('.gal figure').forEach(f => f.addEventListener('click', () => {
+    const im = f.querySelector('img');
+    openLb(im.currentSrc || im.src);
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  // Countdown to 5 December (Saudi time)
+  (function(){
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year + '-12-05T00:00:00+03:00');
+    const endOfDay = new Date(year + '-12-06T00:00:00+03:00');
+    if (now >= endOfDay) { year++; target = new Date(year + '-12-05T00:00:00+03:00'); }
+    const d = document.getElementById('cd-d'), h = document.getElementById('cd-h'), m = document.getElementById('cd-m'), s = document.getElementById('cd-s');
+    function tick() {
+      const diff = target - new Date();
+      if (diff <= 0) {
+        document.getElementById('cd-title').textContent = '';
+        document.getElementById('cd-row').innerHTML = '<div class="cd-today">🎉 اليوم يوم التطوع السعودي والعالمي</div>';
+        return;
+      }
+      d.textContent = Math.floor(diff / 864e5);
+      h.textContent = Math.floor(diff % 864e5 / 36e5);
+      m.textContent = Math.floor(diff % 36e5 / 6e4);
+      s.textContent = Math.floor(diff % 6e4 / 1e3);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // Data: جميع المبادرات الـ11 من التقرير الرسمي (الثانوية الخمسون بمكة)
+  const OFFICIAL = [
+    { id: 1, name: 'مبادرة جسر الخبرة للإرشاد المهني والمهاري', number: '26120365669', field: 'تعليمي', startDate: '2026/12/05', endDate: '2026/12/07', status: 'مكتملة', isCustom: false },
+    { id: 2, name: 'مبادرة مكة صديقة للبيئة والاستدامة المدرسية', number: '26120365778', field: 'بيئي', startDate: '2026/12/05', endDate: '2026/12/07', status: 'مكتملة', isCustom: false },
+    { id: 3, name: 'مبادرة تقنيون لعطاء أسهل (التطوع الرقمي)', number: '26120365798', field: 'تعليمي', startDate: '2026/12/05', endDate: '2026/12/07', status: 'مكتملة', isCustom: false },
+    { id: 4, name: 'المشاركة في الأنشطة المدرسية', number: '26110329435', field: 'تعليمي', startDate: '2026/11/15', endDate: '2026/11/19', status: 'مكتملة', isCustom: false },
+    { id: 5, name: 'برنامج صانع الكلمة بالثانوية الخمسون بمكة', number: '26100272635', field: 'ثقافي', startDate: '2026/10/18', endDate: '2026/10/29', status: 'مكتملة', isCustom: false },
+    { id: 6, name: 'سفراء الفعاليات بالثانوية الخمسون بمكة', number: '26100272644', field: 'تعليمي', startDate: '2026/10/18', endDate: '2026/10/29', status: 'مكتملة', isCustom: false },
+    { id: 7, name: 'أفران النور بالثانوية الخمسون بمكة', number: '26100272650', field: 'تعليمي', startDate: '2026/10/18', endDate: '2026/10/29', status: 'مكتملة', isCustom: false },
+    { id: 8, name: 'برنامج "نبض" التطوعي للإسعافات الأولية', number: '26100272846', field: 'صحي', startDate: '2026/10/18', endDate: '2026/10/29', status: 'مكتملة', isCustom: false },
+    { id: 9, name: 'المشاركة في تجهيزات اليوم الوطني', number: '26090198445', field: 'ثقافي', startDate: '2026/09/14', endDate: '2026/09/17', status: 'مكتملة', isCustom: false },
+    { id: 10, name: 'برنامج «غراس» بالثانوية الخمسون بمكة', number: '26100261580', field: 'بيئي', startDate: '2026/10/18', endDate: '2026/10/22', status: 'مكتملة', isCustom: false },
+    { id: 11, name: 'التوعية الرقمية بالتبرع بالدم', number: '26100257520', field: 'صحي', startDate: '2026/10/11', endDate: '2026/10/15', status: 'مكتملة', isCustom: false },
+  ];
+
+  const FIELD_INFO = {
+    'تعليمي': { label: 'المجال التعليمي', cls: 'f-edu', color: '#173458' },
+    'ثقافي': { label: 'الثقافي والوطني', cls: 'f-cul', color: '#c9a15a' },
+    'صحي': { label: 'المجال الصحي', cls: 'f-hth', color: '#a83c52' },
+    'بيئي': { label: 'المجال البيئي', cls: 'f-env', color: '#2b8c84' },
+  };
+  const MONTHS = {'01':'يناير','02':'فبراير','03':'مارس','04':'أبريل','05':'مايو','06':'يونيو','07':'يوليو','08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر','12':'ديسمبر'};
+
+  const items = OFFICIAL;
+  let activeFilter = 'الكل', viewMode = 'grid', activeId = null;
+  let fChart = null, mChart = null, toastTimer = null;
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('open');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('open'), 2600);
+  }
+  function esc(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderKPIs() {
+    const total = items.length;
+    const done = items.filter(x => x.status === 'مكتملة').length;
+    const rate = total ? Math.round((done / total) * 100) : 0;
+    const fSet = new Set(items.map(x => x.field)).size;
+    document.getElementById('kpiTotal').textContent = total;
+    document.getElementById('heroTotal').textContent = total;
+    document.getElementById('kpiRate').textContent = rate + '%';
+    document.getElementById('heroRate').textContent = rate + '%';
+    document.getElementById('kpiBar').style.width = rate + '%';
+    document.getElementById('kpiFields').textContent = fSet;
+  }
+
+  function renderCharts() {
+    const counts = {'تعليمي':0,'ثقافي':0,'صحي':0,'بيئي':0};
+    items.forEach(x => { if (counts[x.field] !== undefined) counts[x.field]++; });
+    const keys = Object.keys(FIELD_INFO);
+    if (fChart) fChart.destroy();
+    fChart = new Chart(document.getElementById('fieldsChart').getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: keys.map(k => FIELD_INFO[k].label),
+        datasets: [{ data: keys.map(k => counts[k]), backgroundColor: keys.map(k => FIELD_INFO[k].color), borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: { legend: { position: 'bottom', rtl: true, labels: { font: { family: 'IBM Plex Sans Arabic', size: 12 } } } }
+      }
+    });
+
+    const mo = {};
+    items.forEach(x => { const m = x.startDate.split('/')[1] || '00'; mo[m] = (mo[m] || 0) + 1; });
+    const mKeys = Object.keys(mo).sort();
+    if (mChart) mChart.destroy();
+    mChart = new Chart(document.getElementById('monthlyChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: mKeys.map(k => MONTHS[k] || k),
+        datasets: [{ label: 'عدد المبادرات', data: mKeys.map(k => mo[k]), backgroundColor: '#173458', hoverBackgroundColor: '#c9a15a', borderRadius: 8, maxBarThickness: 52 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, ticks: { stepSize: 1 } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  function renderList() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const sort = document.getElementById('sortSelect').value;
+    let list = items.filter(x => {
+      const okF = activeFilter === 'الكل' || x.field === activeFilter;
+      const okQ = !q || x.name.toLowerCase().includes(q) || x.number.includes(q) || x.field.includes(q);
+      return okF && okQ;
+    });
+    if (sort === 'newest') list.sort((a, b) => b.startDate.localeCompare(a.startDate));
+    else if (sort === 'oldest') list.sort((a, b) => a.startDate.localeCompare(b.startDate));
+    else list.sort((a, b) => a.id - b.id);
+
+    document.getElementById('resultsCount').textContent = `عرض ${list.length} من ${items.length}`;
+    const grid = document.getElementById('initGrid');
+    const tw = document.getElementById('initTableWrap');
+    grid.classList.toggle('hidden', viewMode !== 'grid');
+    tw.classList.toggle('hidden', viewMode !== 'table');
+
+    grid.innerHTML = list.map((x, idx) => {
+      const fi = FIELD_INFO[x.field] || FIELD_INFO['تعليمي'];
+      return `
+        <div class="init-card" onclick="openDetail(${x.id})">
+          <div>
+            <div class="init-top">
+              <span class="field-pill ${fi.cls}">${esc(x.field)}</span>
+              <span style="font-size:.78rem;color:var(--muted);font-weight:700">#${idx+1}</span>
+            </div>
+            <h4 style="margin-top:10px">${esc(x.name)}</h4>
+          </div>
+          <div>
+            <div class="meta-line">
+              <span>رقم الفرصة: ${esc(x.number)}</span>
+              <span>${esc(x.startDate)}</span>
+            </div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+              <span class="status-pill">${esc(x.status)}</span>
+              <span style="font-size:.82rem;color:var(--gold-deep);font-weight:700">التفاصيل ←</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('initTableBody').innerHTML = list.map((x, idx) => {
+      const fi = FIELD_INFO[x.field] || FIELD_INFO['تعليمي'];
+      return `
+        <tr onclick="openDetail(${x.id})">
+          <td><b>${idx+1}</b></td>
+          <td><b>${esc(x.name)}</b></td>
+          <td style="font-variant-numeric:tabular-nums">${esc(x.number)}</td>
+          <td><span class="field-pill ${fi.cls}">${esc(x.field)}</span></td>
+          <td style="font-variant-numeric:tabular-nums;white-space:nowrap">${esc(x.startDate)} - ${esc(x.endDate)}</td>
+          <td><span class="status-pill">${esc(x.status)}</span></td>
+        </tr>`;
+    }).join('');
+  }
+
+  function openDetail(id) {
+    const x = items.find(i => i.id === id);
+    if (!x) return;
+    activeId = id;
+    const fi = FIELD_INFO[x.field] || FIELD_INFO['تعليمي'];
+    document.getElementById('detailTitle').textContent = x.name;
+    document.getElementById('detailBody').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="field-pill ${fi.cls}">${esc(fi.label)}</span>
+        <span class="status-pill">${esc(x.status)}</span>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box"><small>رقم الفرصة</small><b>${esc(x.number)}</b></div>
+        <div class="detail-box"><small>فترة التنفيذ</small><b>${esc(x.startDate)} - ${esc(x.endDate)}</b></div>
+        <div class="detail-box" style="grid-column:1/-1"><small>الجهة المنفذة</small><b>الثانوية الخمسون بمكة — الإدارة العامة للتعليم بمنطقة مكة المكرمة</b></div>
+      </div>`;
+    document.getElementById('detailModal').classList.add('open');
+  }
+
+  function copyId() {
+    const x = items.find(i => i.id === activeId);
+    if (!x) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(x.number).then(() => toast('تم نسخ رقم الفرصة: ' + x.number)).catch(() => fallbackCopy(x.number));
+    } else fallbackCopy(x.number);
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('تم نسخ رقم الفرصة: ' + text); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // Bindings
+  document.getElementById('searchInput').addEventListener('input', renderList);
+  document.getElementById('sortSelect').addEventListener('change', renderList);
+  document.querySelectorAll('.fchip').forEach(btn => btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('.fchip').forEach(b => b.classList.toggle('active', b === btn));
+    renderList();
+  }));
+  document.getElementById('viewGridBtn').addEventListener('click', () => {
+    viewMode = 'grid';
+    document.getElementById('viewGridBtn').classList.add('active');
+    document.getElementById('viewTableBtn').classList.remove('active');
+    renderList();
+  });
+  document.getElementById('viewTableBtn').addEventListener('click', () => {
+    viewMode = 'table';
+    document.getElementById('viewTableBtn').classList.add('active');
+    document.getElementById('viewGridBtn').classList.remove('active');
+    renderList();
+  });
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    const head = ['م','اسم البرنامج التطوعي','رقم الفرصة','المجال','تاريخ البداية','تاريخ النهاية','الحالة'];
+    const rows = items.map((x, i) => [i+1, `"${x.name.replace(/"/g,'""')}"`, `"${x.number}"`, `"${x.field}"`, `"${x.startDate}"`, `"${x.endDate}"`, `"${x.status}"`]);
+    const csv = '\uFEFF' + [head.join(','), ...rows.map(r => r.join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'حصاد_التطوع_الثانوية_الخمسون_2026.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('تم تصدير ملف CSV');
+  });
+
+  const closeDetail = () => document.getElementById('detailModal').classList.remove('open');
+  document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
+  document.getElementById('closeDetailBtn2').addEventListener('click', closeDetail);
+  document.getElementById('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') closeDetail(); });
+  document.getElementById('copyIdBtn').addEventListener('click', copyId);
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+  renderKPIs();
+  renderCharts();
+  renderList();
+</script>
+</body>
+</html>
